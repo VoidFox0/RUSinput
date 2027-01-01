@@ -16,7 +16,7 @@ import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.registry.TickRegistry;
 import cpw.mods.fml.relauncher.Side;
 
-@Mod(modid = "rusinput", name = "RUSinput 1.5.2", version = "0.3")
+@Mod(modid = "rusinput", name = "RUSinput 1.5.2", version = "0.4")
 public class RUSinput {
 
     @Mod.Init
@@ -55,13 +55,22 @@ public class RUSinput {
             modifiersField.setAccessible(true);
             modifiersField.setInt(target, target.getModifiers() & ~Modifier.FINAL);
 
-            StringBuilder sb = new StringBuilder(65536);
-            for (int c = 32; c <= 65535; c++) {
-                if (c >= 0xD800 && c <= 0xDFFF) continue;
+            StringBuilder sb = new StringBuilder(200);
+            for (int c = 32; c <= 126; c++) {
                 sb.append((char) c);
             }
+            sb.append('\u0401');
+            sb.append('\u0451');
+            for (int c = 1040; c <= 1103; c++) {
+                sb.append((char) c);
+            }
+            int[] extra = new int[] { 1028, 1112, 1030, 1110, 1031, 1111, 1168, 1169, 1038, 1118 };
+            for (int c : extra) {
+                sb.append((char) c);
+            }
+
             target.set(null, sb.toString());
-            System.out.println("[RUSinput] Allowed characters patched! Field: " + target.getName());
+            System.out.println("[RUSinput] Allowed characters patched! Length: " + sb.length());
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -86,7 +95,6 @@ public class RUSinput {
                 Class<?> terClass = Class.forName("net.minecraft.client.renderer.tileentity.TileEntityRenderer");
                 Object ter = null;
 
-                
                 for (Field f : terClass.getDeclaredFields()) {
                     if (Modifier.isStatic(f.getModifiers()) && terClass.isAssignableFrom(f.getType())) {
                         f.setAccessible(true);
@@ -120,7 +128,6 @@ public class RUSinput {
                 signRendererPatched = true;
                 System.out.println("[RUSinput] Sign renderer patched!");
             } catch (Exception e) {
-                
             }
         }
 
