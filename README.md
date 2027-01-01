@@ -33,7 +33,7 @@
 
 ## Сборка из исходников
 
-Исходник: `RUSinput.java` (пакет `testsendpatpat`).
+Исходник: `RUSinput.java` (пакет `RUSinput`).
 
 Нужен legacy MDK:
 
