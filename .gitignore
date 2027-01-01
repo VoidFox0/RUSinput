@@ -1,0 +1,10 @@
+bin/
+build/
+reobf/
+jars/
+lib/
+*.class
+*.log
+hs_err_pid*.log
+.vscode/
+.idea/
